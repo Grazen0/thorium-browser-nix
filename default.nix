@@ -2,12 +2,10 @@
 
 pkgs.stdenv.mkDerivation rec {
   pname = "thorium-browser";
-  version = "126.0.6478.231";
-  # https://github.com/Alex313031/thorium/releases/download/M124.0.6367.218/thorium-browser_124.0.6367.218_AVX.deb
-  # https://github.com/Alex313031/thorium/releases/download/M126.0.6478.231/thorium-browser_126.0.6478.231_AVX.deb
+  version = "159.0.8154.74";
   src = pkgs.fetchurl {
-    url = "https://github.com/Alex313031/thorium/releases/download/M${version}/thorium-browser_${version}_AVX.deb";
-    hash = "sha256-qiLFjMpauK3DdyabsioWQMpvNJjsjeJVymgcLeKS7D0=";
+    url = "https://github.com/gz83/thorium/releases/download/M${version}/thorium-browser_${version}_AVX.deb";
+    hash = "sha256-cvTtMZnLvM/R4d0OdN7aT78rjifMs4fYrYvVCMnZBRA=";
   };
 
   nativeBuildInputs = with pkgs; [
@@ -84,7 +82,6 @@ pkgs.stdenv.mkDerivation rec {
     runHook preInstall
     mkdir -p $out
     cp -r usr/* $out
-    cp -r etc $out
     cp -r opt $out
     ln -sf $out/opt/chromium.org/thorium/thorium-browser $out/bin/thorium-browser
     substituteInPlace $out/share/applications/thorium-shell.desktop \
